@@ -4,6 +4,3 @@
 tn-customer-birthday-app/.env
 tn-customer-birthday-app/node_modules/
 tn-customer-birthday-app/dist/
-
-# Local backups
-TiendaNube-Suiza-Toluca-backups/
