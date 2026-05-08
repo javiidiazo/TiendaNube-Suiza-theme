@@ -1,0 +1,28 @@
+{
+  "name": "tn-customer-birthday-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm-run-all --parallel dev:worker dev:server",
+    "dev:server": "tsx watch src/server.ts",
+    "dev:worker": "esbuild src/worker/index.tsx --bundle --format=esm --outfile=dist/public/worker.js --jsx=automatic --jsx-import-source=@tiendanube/nube-sdk-jsx --define:__API_BASE_URL__='\"http://localhost:3000\"' --watch",
+    "build": "npm-run-all build:worker build:server",
+    "build:worker": "node scripts/build-worker.mjs",
+    "build:server": "tsc -p tsconfig.server.json",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@tiendanube/nube-sdk-jsx": "^0.6.0",
+    "@tiendanube/nube-sdk-types": "^0.6.0",
+    "@types/express": "^5.0.1",
+    "esbuild": "^0.25.2",
+    "npm-run-all": "^4.1.5",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3"
+  }
+}
